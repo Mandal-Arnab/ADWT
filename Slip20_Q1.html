@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Download Progress Bar
+  </title>
+  <style>
+   body {
+    font-family:Arial,sans-serif;
+    text-align:center;
+    padding:50px
+}
+button {
+    padding:12px 22px;
+    background:#1769aa;
+    color:white;
+    border:0;
+    border-radius:5px;
+    cursor:pointer
+}
+.progress {
+    width:min(500px,90%);
+    height:28px;
+    margin:25px auto;
+    background:#ddd;
+    border-radius:15px;
+    overflow:hidden
+}
+.bar {
+    height:100%;
+    width:0;
+    background:#28a745;
+    transition:width .2s
+}
+  </style>
+ </head>
+ <body>
+  <h2>
+   File Download
+  </h2>
+  <button id="startButton" onclick="startDownload()" type="button">
+   Start Download
+  </button>
+  <div class="progress">
+   <div class="bar" id="progressBar">
+   </div>
+  </div>
+  <p id="status">
+   0%
+  </p>
+  <script>
+   let timer=null;
+function startDownload(){
+    if(timer!==null){clearInterval(timer);}
+    let value=0;
+    const bar=document.getElementById("progressBar");
+    const status=document.getElementById("status");
+    const button=document.getElementById("startButton");
+    bar.style.width="0%";
+    status.textContent="0%";
+    button.disabled=true;
+    timer=setInterval(function(){
+        value+=5;
+        bar.style.width=value+"%";
+        status.textContent=value+"%";
+        if(value>=100){
+            clearInterval(timer);
+            timer=null;
+            button.disabled=false;
+            status.textContent="Download completed";
+            alert("Download completed");
+        }
+},1000);
+}
+  </script>
+ </body>
+</html>
+
+
+
+<!--// 1. Labels: Plant(name, type, popular), Supplier(name), Customer(name)
+//    Relationships: [:SUPPLIES], [:PURCHASED {qty, days_ago}]
+
+// 2. Create Nodes and Relationships
+CREATE (p1:Plant {name: "Rose", type: "Flowering", popular: true}),
+       (p2:Plant {name: "Money Plant", type: "Creepers", popular: true}),
+       (p3:Plant {name: "Tulsi", type: "Medicinal", popular: true}),
+       (s1:Supplier {name: "GreenGrow"}), (s2:Supplier {name: "AgroFarm"}),
+       (c1:Customer {name: "Amit"}), (c2:Customer {name: "Neha"}),
+       (s1)-[:SUPPLIES]->(p2), (s2)-[:SUPPLIES]->(p2),
+       (c1)-[:PURCHASED {qty: 600, days_ago: 1}]->(p1),
+       (c2)-[:PURCHASED {qty: 300, days_ago: 1}]->(p2);
+
+// 3a. List the types of plants from your graph model
+MATCH (p:Plant) RETURN DISTINCT p.type AS PlantType;
+
+// 3b. List the popular flowering plants
+MATCH (p:Plant {type: "Flowering", popular: true})
+RETURN p.name AS FloweringPlant;
+
+// 3c. List the names of plants sold where qty > 500 in last 2 days
+MATCH (:Customer)-[pur:PURCHASED]->(p:Plant)
+WHERE pur.qty > 500 AND pur.days_ago <= 2
+RETURN p.name AS PlantName, pur.qty AS Quantity;
+
+// 3d. List the names of suppliers in decreasing order who supplies "Creepers"
+MATCH (s:Supplier)-[:SUPPLIES]->(:Plant {type: "Creepers"})
+RETURN s.name AS SupplierName
+ORDER BY s.name DESC;
+-->

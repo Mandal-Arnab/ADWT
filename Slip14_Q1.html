@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Travel Plan Booking Form
+  </title>
+  <style>
+   body {
+    font-family:Arial,sans-serif;
+    background:#eef2f7;
+    padding:20px
+}
+form {
+    max-width:600px;
+    margin:auto;
+    background:white;
+    padding:24px;
+    border-radius:8px;
+    box-shadow:0 2px 10px #bbb
+}
+h2 {
+    text-align:center;
+    color:#234
+}
+label {
+    display:block;
+    margin-top:13px;
+    font-weight:bold
+}
+input[type=text],input[type=tel],textarea,select {
+    width:100%;
+    box-sizing:border-box;
+    padding:9px;
+    margin-top:5px;
+    border:1px solid #aaa;
+    border-radius:4px
+}
+.inline {
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    margin-top:7px
+}
+.inline label {
+    font-weight:normal;
+    margin:0
+}
+button {
+    margin-top:20px;
+    padding:10px 22px;
+    border:0;
+    border-radius:4px;
+    background:#1769aa;
+    color:white
+}
+button[type=reset] {
+    background:#666
+}
+  </style>
+ </head>
+ <body>
+  <form>
+   <h2>
+    Travel Plan Booking Form
+   </h2>
+   <label for="name">
+    Customer Name
+   </label>
+   <input id="name" name="name" required="" type="text"/>
+   <label for="address">
+    Address
+   </label>
+   <textarea id="address" name="address" required="" rows="3"></textarea>
+   <label for="contact">
+    Contact Number
+   </label>
+   <input id="contact" name="contact" pattern="[0-9]{10}" required="" type="tel"/>
+   <label>
+    Gender
+   </label>
+   <div class="inline">
+    <label>
+     <input name="gender" type="radio" value="Male"/>
+     Male
+    </label>
+    <label>
+     <input name="gender" type="radio" value="Female"/>
+     Female
+    </label>
+    <label>
+     <input name="gender" type="radio" value="Other"/>
+     Other
+    </label>
+   </div>
+   <label>
+    Preferred Season
+   </label>
+   <div class="inline">
+    <label>
+     <input name="season" type="checkbox" value="Summer"/>
+     Summer
+    </label>
+    <label>
+     <input name="season" type="checkbox" value="Winter"/>
+     Winter
+    </label>
+    <label>
+     <input name="season" type="checkbox" value="Monsoon"/>
+     Monsoon
+    </label>
+   </div>
+   <label for="location">
+    Location Type
+   </label>
+   <select id="location" name="location">
+    <option value="">
+     Select location type
+    </option>
+    <option>
+     Hill Station
+    </option>
+    <option>
+     Beach
+    </option>
+    <option>
+     Historical Place
+    </option>
+    <option>
+     Adventure Destination
+    </option>
+   </select>
+   <button type="submit">
+    Submit
+   </button>
+   <button type="reset">
+    Reset
+   </button>
+  </form>
+ </body>
+</html>
+
+
+
+<!--//
+// 1. Labels: Student(name, category, year), Scholarship(name, category, income_limit) //    
+Relationships: [:APPLIED_FOR {year, status}], [:BENEFITTED {year}], [:RECOMMENDS]
+
+// 2. Create Nodes and Relationships
+CREATE (s1:Student {name: "Amit", category: "OBC"}),
+       (s2:Student {name: "Sneha", category: "OBC"}),
+       (s3:Student {name: "Rohan", category: "OPEN"}),
+       (sc1:Scholarship {name: "MahaDBT OBC", category: "OBC", income_limit: 800000}),        
+       (sc2:Scholarship {name: "EBC Scholarship", category: "OPEN", income_limit:800000}),
+       (sc3:Scholarship {name: "Post Matric OBC", category: "OBC", income_limit: 250000}),
+       (s1)-[:APPLIED_FOR {year: "2020-2021"}]->(sc1),
+       (s1)-[:BENEFITTED {year: "2020-2021"}]->(sc1),
+       (s2)-[:BENEFITTED {year: "2020-2021"}]->(sc1),
+       (s2)-[:BENEFITTED {year: "2020-2021"}]->(sc3),
+       (s3)-[:BENEFITTED {year: "2020-2021"}]->(sc2),
+       (s1)-[:RECOMMENDS]->(s2);
+
+// 3a. List the names of scholarship for OBC category
+MATCH (sc:Scholarship {category: "OBC"})
+RETURN sc.name AS ScholarshipName;
+
+// 3b. Count no. of students benefitted by "MahaDBT OBC" in year 2020-2021
+MATCH (s:Student)-[b:BENEFITTED {year: "2020-2021"}]->(sc:Scholarship {name: "MahaDBT OBC"})
+RETURN count(s) AS BenefittedStudents;
+
+// 3c. Update the income limit for "Post Matric OBC" scholarship
+MATCH (sc:Scholarship {name: "Post Matric OBC"})
+SET sc.income_limit = 350000
+RETURN sc.name, sc.income_limit;
+
+// 3d. List the most popular scholarship
+MATCH (s:Student)-[:BENEFITTED]->(sc:Scholarship)
+RETURN sc.name AS Scholarship, count(s) AS TotalStudents
+ORDER BY TotalStudents DESC LIMIT 1;
+-->

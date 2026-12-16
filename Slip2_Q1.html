@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Bootstrap Three Columns
+  </title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <div class="container mt-4">
+   <div class="row g-3">
+    <div class="col-md-4">
+     <div class="p-4 bg-primary text-white text-center rounded">
+      Column 1
+     </div>
+    </div>
+    <div class="col-md-4">
+     <div class="p-4 bg-success text-white text-center rounded">
+      Column 2
+     </div>
+    </div>
+    <div class="col-md-4">
+     <div class="p-4 bg-warning text-dark text-center rounded">
+      Column 3
+     </div>
+    </div>
+   </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+ </body>
+</html>
+
+
+
+
+
+<!--//
+use newsDB;
+db.cities.insertMany([   { _id: 1, name: "NASHIK", state: "Maharashtra" },
+  { _id: 2, name: "PUNE", state: "Maharashtra" },
+  { _id: 3, name: "MUMBAI", state: "Maharashtra" },
+  { _id: 4, name: "AHMEDABAD", state: "Gujrat" },
+  { _id: 5, name: "SURAT", state: "Gujrat" } ]);
+
+
+db.publishers.insertMany([   { _id: 10, name: "Sakal Media", state: "Maharashtra" },
+  { _id: 11, name: "Lokmat Group", state: "Maharashtra" },
+  { _id: 12, name: "Times Group", state: "Maharashtra" },
+  { _id: 13, name: "Gujarat Samachar Ltd", state: "Gujrat" },   { _id: 14, name: "Sandesh Publications", state: "Gujrat" } ]);
+
+
+db.newspapers.insertMany([   { _id: 101, name: "Sakal", language: "Marathi", city: "NASHIK", state: "Maharashtra",     publisher_id: 10, daily_sale: 125000 },   { _id: 102, name: "Lokmat", language: "Marathi", city: "NASHIK", state: "Maharashtra",     publisher_id: 11, daily_sale: 165000 },   { _id: 103, name: "Times of India", language: "English", city: "PUNE", state:
+    "Maharashtra", publisher_id: 12, daily_sale: 140000 },   { _id: 104, name: "Gujarat Samachar", language: "Gujarati", city: "AHMEDABAD", state:
+    "Gujrat", publisher_id: 13, daily_sale: 180000 },   { _id: 105, name: "Sandesh", language: "Gujarati", city: "SURAT", state: "Gujrat",     publisher_id: 14, daily_sale: 110000 } ]);
+
+
+// a. List all newspapers available "NASHIK" city db.newspapers.find({ city: "NASHIK" }, { _id: 0, name: 1, language: 1 });
+
+// b. List all the newspaper of "Marathi" language db.newspapers.find({ language: "Marathi" }, { _id: 0, name: 1, city: 1 });
+
+// c. Count no. of publishers of "Gujrat" state db.publishers.countDocuments({ state: "Gujrat" });
+
+// d. Write a cursor to show newspapers with highest sale in Maharashtra State var cursor = db.newspapers.find({ state: "Maharashtra" }).sort({ daily_sale: -1   }).limit(1);
+while (cursor.hasNext()) {   printjson(cursor.next());
+}
+-->

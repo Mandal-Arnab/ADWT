@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Image Thumbnails
+  </title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <div class="container py-4">
+   <h2 class="text-center mb-4">
+    Image Thumbnails
+   </h2>
+   <div class="row g-4">
+    <div class="col-sm-6 col-md-4">
+     <img alt="Mountain landscape" class="img-thumbnail" src="https://picsum.photos/id/1015/600/400"/>
+    </div>
+    <div class="col-sm-6 col-md-4">
+     <img alt="Forest landscape" class="img-thumbnail" src="https://picsum.photos/id/1016/600/400"/>
+    </div>
+    <div class="col-sm-6 col-md-4">
+     <img alt="Nature landscape" class="img-thumbnail" src="https://picsum.photos/id/1018/600/400"/>
+    </div>
+   </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+ </body>
+</html>
+
+
+
+
+<!--//
+use companyDB;
+db.departments.insertMany([   { _id: 1, dept_name: "Sales", location: "Pune" },
+  { _id: 2, dept_name: "IT", location: "Mumbai" },
+  { _id: 3, dept_name: "HR", location: "Nashik" },
+  { _id: 4, dept_name: "Finance", location: "Pune" },   { _id: 5, dept_name: "Marketing", location: "Nagpur" } ]);
+
+
+db.employees.insertMany([   { _id: 101, name: "Amit Joshi", dept: "Sales", salary: 65000 },
+  { _id: 102, name: "Priya Kulkarni", dept: "Sales", salary: 48000 },
+  { _id: 103, name: "Rohan Patil", dept: "Sales", salary: 72000 },
+  { _id: 104, name: "Sneha Deshmukh", dept: "IT", salary: 95000 },   { _id: 105, name: "Vikram Shinde", dept: "HR", salary: 54000 }
+]);
+
+
+// a. Display name of employee who has highest salary db.employees.find({}, { _id: 0, name: 1, salary: 1 }).sort({ salary: -1 }).limit(1);
+
+// b. Display biggest department with max. no. of employees db.employees.aggregate([   { $group: { _id: "$dept", emp_count: { $sum: 1 } } },
+  { $sort: { emp_count: -1 } },
+  { $limit: 1 }
+]);
+
+// c. Write a cursor which shows department wise employee information var cur = db.employees.aggregate([   { $group: { _id: "$dept", employees: { $push: { name: "$name", salary: "$salary" } } } } ]); while (cur.hasNext()) {   printjson(cur.next()); }
+
+// d. List all the employees who work in Sales dept and salary > 50000 db.employees.find({ dept: "Sales", salary: { $gt: 50000 } }, { _id: 0, name: 1, salary: 1
+  });
+-->

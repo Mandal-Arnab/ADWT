@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Project Management Form
+  </title>
+  <style>
+   body {
+    font-family:Arial,sans-serif;
+    background:#f2f2f2;
+    margin:0;
+    padding:25px
+}
+h2 {
+    text-align:center;
+    font-size:6pt;
+    color:red;
+    text-decoration:underline;
+    margin:0 0 18px
+}
+form {
+    max-width:520px;
+    margin:auto;
+    background:yellow;
+    padding:22px;
+    border-radius:5px
+}
+.form-row {
+    display:grid;
+    grid-template-columns:130px 1fr;
+    gap:12px;
+    align-items:center;
+    margin:12px 0
+}
+label {
+    font-weight:bold
+}
+input,select,textarea {
+    width:100%;
+    box-sizing:border-box;
+    padding:9px;
+    border:1px solid #aaa;
+    border-radius:4px
+}
+.priority {
+    display:flex;
+    gap:14px;
+    align-items:center
+}
+.priority label {
+    font-weight:normal
+}
+.priority input {
+    width:auto
+}
+.actions {
+    text-align:center;
+    margin-top:18px
+}
+button {
+    padding:9px 22px;
+    border:0;
+    border-radius:4px;
+    color:white;
+    background:#28a745;
+    margin:0 8px;
+    cursor:pointer
+}
+button[type=reset] {
+    background:#5277d8
+}
+@media(max-width:480px) {
+    .form-row {
+        grid-template-columns:1fr
+    }
+}
+  </style>
+ </head>
+ <body>
+  <h2>
+   Project Management
+  </h2>
+  <form>
+   <div class="form-row">
+    <label for="project">
+     Project Name
+    </label>
+    <input id="project" name="project" placeholder="Project name" required="" type="text"/>
+   </div>
+   <div class="form-row">
+    <label for="assigned">
+     Assigned to
+    </label>
+    <select id="assigned" name="assigned">
+     <option>
+      Er Merry Petitions
+     </option>
+     <option>
+      Project Manager
+     </option>
+     <option>
+      Development Team
+     </option>
+    </select>
+   </div>
+   <div class="form-row">
+    <label for="start">
+     Start Date
+    </label>
+    <input id="start" name="start" type="date"/>
+   </div>
+   <div class="form-row">
+    <label for="end">
+     End Date
+    </label>
+    <input id="end" name="end" type="date"/>
+   </div>
+   <div class="form-row">
+    <label>
+     Priority
+    </label>
+    <div class="priority">
+     <label>
+      <input name="priority" type="radio" value="High"/>
+      High
+     </label>
+     <label>
+      <input name="priority" type="radio" value="Average"/>
+      Average
+     </label>
+     <label>
+      <input name="priority" type="radio" value="Low"/>
+      Low
+     </label>
+    </div>
+   </div>
+   <div class="form-row">
+    <label for="description">
+     Description
+    </label>
+    <textarea id="description" name="description" rows="3"></textarea>
+   </div>
+   <div class="actions">
+    <button type="submit">
+     Submit
+    </button>
+    <button type="reset">
+     Clear
+    </button>
+   </div>
+  </form>
+ </body>
+</html>
+
+
+
+
+<!--//
+use propertyDB;
+db.owners.insertMany([   { _id: 1, name: "Mr.Patil", phone: "9823011111", city: "Pune" },
+  { _id: 2, name: "Mrs.Joshi", phone: "9823022222", city: "Nashik" },
+  { _id: 3, name: "Mr.Deshmukh", phone: "9823033333", city: "Nashik" },
+  { _id: 4, name: "Ms.Kulkarni", phone: "9823044444", city: "Mumbai" },   { _id: 5, name: "Mr.Shinde", phone: "9823055555", city: "Nagpur" } ]);
+db.properties.insertMany([
+  { _id: 101, area: "Kothrud", city: "Pune", rate: 95000, type: "Flat", owner_id: 1 },
+  { _id: 102, area: "Wakad", city: "Pune", rate: 180000, type: "Plot", owner_id: 1 },   { _id: 103, area: "Gangapur Road", city: "Nashik", rate: 150000, type: "Bungalow",     owner_id: 2 },   { _id: 104, area: "College Road", city: "Nashik", rate: 85000, type: "Shop", owner_id: 3
+    },
+  { _id: 105, area: "Andheri", city: "Mumbai", rate: 320000, type: "Flat", owner_id: 4 }
+]);
+
+
+// 
+a. Display area wise property details db.properties.aggregate([   { $group: { _id: "$area", properties: { $push: "$$ROOT" } } }
+]);
+
+
+// b. Display property owned by 'Mr.Patil' having minimum rate db.properties.aggregate([   { $lookup: { from: "owners", localField: "owner_id", foreignField: "_id", as: "owner" }
+    },
+  { $unwind: "$owner" },
+  { $match: { "owner.name": "Mr.Patil" } },
+  { $sort: { rate: 1 } },
+  { $limit: 1 }
+]);
+
+
+// c. Give the details of owner whose property is at "Nashik" db.properties.aggregate([   { $match: { city: "Nashik" } },   { $lookup: { from: "owners", localField: "owner_id", foreignField: "_id", as:
+    "owner_details" } },
+  { $unwind: "$owner_details" },
+  { $project: { _id: 0, owner_details: 1, area: 1 } }
+]);
+
+
+// d. Display area of property whose rate is less than 100000 db.properties.find({ rate: { $lt: 100000 } }, { _id: 0, area: 1, rate: 1 });-->
+

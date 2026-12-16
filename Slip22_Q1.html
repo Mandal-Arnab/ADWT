@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   CSS Text Effects
+  </title>
+  <style>
+   body {
+    font-family:Arial,sans-serif;
+    background:#f1f1f1;
+    padding:40px;
+    text-align:center
+}
+.container {
+    max-width:650px;
+    margin:40px auto;
+    padding:30px;
+    background:white;
+    border:2px solid #333;
+    border-radius:8px
+}
+h1 {
+    color:#1d5d8f;
+    text-shadow:3px 3px 5px #999;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis
+}
+.wrap {
+    width:220px;
+    margin:25px auto;
+    padding:15px;
+    border:2px solid #e67e22;
+    overflow-wrap:break-word;
+    word-wrap:break-word
+}
+  </style>
+ </head>
+ <body>
+  <div class="container">
+   <h1 title="CSS3 Text Shadow and Text Overflow Effects">
+    CSS3 Text Shadow and Text Overflow Effects
+   </h1>
+   <h2>
+    Word Wrap Example
+   </h2>
+   <div class="wrap">
+    ThisIsAVeryLongWordThatWillWrapInsideTheAvailableContainerWidth
+   </div>
+   <p>
+    The heading uses text shadow, text overflow and word wrapping is demonstrated below.
+   </p>
+  </div>
+ </body>
+</html>
+
+
+
+<!--// 1. Labels: Car(model), Section(name), Staff(name), Customer(name)
+//    Relationships: [:IN_SECTION], [:HANDLES], [:ENQUIRED], [:PURCHASED]
+
+// 2. Create Nodes and Relationships CREATE (c1:Car {model: "Honda City"}), (c2:Car {model: "Creta"}), (c3:Car {model:"Swift"}),
+       (sec1:Section {name: "Sedan Section"}), (sec2:Section {name: "SUV Section"}),
+       (st1:Staff {name: "Mr. Narayan"}),        (cu1:Customer {name: "Amit"}), (cu2:Customer {name: "Sneha"}), (cu3:Customer {name:"Rohan"}),
+       (c1)-[:IN_SECTION]->(sec1), (c2)-[:IN_SECTION]->(sec2),
+       (st1)-[:HANDLES]->(sec1), (st1)-[:HANDLES]->(sec2),
+       (cu1)-[:ENQUIRED]->(c1), (cu1)-[:PURCHASED]->(c1),
+       (cu2)-[:ENQUIRED]->(c2),
+       (cu3)-[:ENQUIRED]->(c1), (cu3)-[:PURCHASED]->(c1);
+
+// 3a. List the types of cars available in the showroom
+MATCH (c:Car) RETURN c.model AS CarModel;
+
+// 3b. List the sections handled by Mr. Narayan
+MATCH (:Staff {name: "Mr. Narayan"})-[:HANDLES]->(sec:Section)
+RETURN sec.name AS SectionName;
+
+// 3c. List the names of customers who have done only enquiry but not made any purchase
+MATCH (cu:Customer)-[:ENQUIRED]->(:Car)
+WHERE NOT (cu)-[:PURCHASED]->(:Car)
+RETURN DISTINCT cu.name AS CustomerName;
+
+// 3d. List the highly sale car model
+MATCH (:Customer)-[p:PURCHASED]->(c:Car)
+RETURN c.model AS CarModel, count(p) AS SalesCount
+ORDER BY SalesCount DESC LIMIT 1;
+-->

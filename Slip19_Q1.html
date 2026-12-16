@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Download Progress
+  </title>
+  <style>
+   body {
+    font-family:Arial,sans-serif;
+    text-align:center;
+    padding:50px
+}
+button {
+    padding:12px 22px;
+    background:#2874a6;
+    color:white;
+    border:0;
+    border-radius:5px;
+    cursor:pointer
+}
+.progress {
+    width:min(500px,90%);
+    height:28px;
+    margin:25px auto;
+    background:#ddd;
+    border-radius:15px;
+    overflow:hidden
+}
+.bar {
+    height:100%;
+    width:0;
+    background:#28a745;
+    transition:width .2s
+}
+#status {
+    font-weight:bold
+}
+  </style>
+ </head>
+ <body>
+  <h2>
+   File Download
+  </h2>
+  <button id="startButton" onclick="startDownload()" type="button">
+   Start Download
+  </button>
+  <div class="progress">
+   <div class="bar" id="progressBar">
+   </div>
+  </div>
+  <p id="status">
+   0%
+  </p>
+  <script>
+   let downloadTimer=null;
+function startDownload(){
+    if(downloadTimer!==null){clearInterval(downloadTimer);}
+    const bar=document.getElementById("progressBar");
+    const status=document.getElementById("status");
+    const button=document.getElementById("startButton");
+    let progress=0;
+    bar.style.width="0%";
+    bar.style.backgroundColor="#28a745";
+    status.textContent="0%";
+    button.disabled=true;
+    downloadTimer=setInterval(function(){
+        progress+=10;
+        bar.style.width=progress+"%";
+        status.textContent=progress+"%";
+        if(progress%30===0 && progress<100){
+            const colors=["#e67e22","#3498db","#8e44ad"];
+            bar.style.backgroundColor=colors[(progress/30-1)%colors.length];
+        }
+    if(progress>=100){
+        clearInterval(downloadTimer);
+        downloadTimer=null;
+        button.disabled=false;
+        status.textContent="Download completed";
+    }
+},1000);
+}
+  </script>
+ </body>
+</html>
+
+
+
+<!-- 1. Labels: Laptop(model, brand, ram, cpu, price), Customer(name)
+//    Relationships: [:BOUGHT {date}], [:RECOMMENDS]
+
+// 2. Create Nodes and Relationships CREATE (l1:Laptop {model: "Inspiron 15", brand: "DELL", ram: "16GB", cpu: "i7", price:65000}),        
+                                            (l2:Laptop {model: "Pavilion 14", brand: "HP", ram: "8GB", cpu: "i5", price:52000}),        
+                    (c1:Customer {name: "Amit"}), (c2:Customer {name: "Sneha"}), (c3:Customer {name:"Rohan"}),
+                    (c1)-[:BOUGHT {date: "26/01/2023"}]->(l1),
+                    (c2)-[:BOUGHT {date: "15/02/2023"}]->(l1),
+                    (c3)-[:BOUGHT {date: "26/01/2023"}]->(l2),
+                    (c1)-[:RECOMMENDS]->(l1), (c2)-[:RECOMMENDS]->(l1);
+
+// 3a. List the characteristics of "Inspiron 15" laptop
+MATCH (l:Laptop {model: "Inspiron 15"})
+RETURN l.brand, l.ram, l.cpu, l.price;
+
+// 3b. List the name of customers who bought a "DELL" company laptop
+MATCH (c:Customer)-[:BOUGHT]->(l:Laptop {brand: "DELL"})
+RETURN c.name AS CustomerName;
+
+// 3c. List the customers who purchase a device on "26/01/2023"
+MATCH (c:Customer)-[:BOUGHT {date: "26/01/2023"}]->(l:Laptop)
+RETURN c.name AS CustomerName, l.model AS Model;
+
+// 3d. List the most recommended device
+MATCH (:Customer)-[r:RECOMMENDS]->(l:Laptop)
+RETURN l.model AS Device, count(r) AS Recommendations
+ORDER BY Recommendations DESC LIMIT 1;
+-->

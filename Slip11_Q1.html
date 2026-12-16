@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Company Department Frames
+  </title>
+  <style>
+   body {
+    font-family:Arial,sans-serif;
+    margin:0
+}
+header {
+    background:#24476b;
+    color:white;
+    text-align:center;
+    padding:18px
+}
+.layout {
+    display:grid;
+    grid-template-columns:30% 70%;
+    min-height:75vh
+}
+nav {
+    background:#e8eef5;
+    padding:20px
+}
+nav a {
+    display:block;
+    padding:12px;
+    margin:8px 0;
+    background:#d1dfed;
+    color:#16324f;
+    text-decoration:none;
+    border-radius:4px
+}
+iframe {
+    width:100%;
+    height:100%;
+    min-height:350px;
+    border:0;
+    background:white
+}
+@media(max-width:600px) {
+    .layout {
+        grid-template-columns:1fr
+    }
+}
+  </style>
+  <script>
+   function showDepartment(name, description){
+    const frame=document.getElementById("departmentInfo");
+    const safeName=name.replace(/[&<>"]/g,"");
+    const safeDescription=description.replace(/[&<>"]/g,"");
+    frame.srcdoc="<html><body style='font-family:Arial;padding:25px'><h2>"+safeName+" Department</h2><p>"+safeDescription+"</p></body></html>";
+}
+  </script>
+ </head>
+ <body>
+  <header>
+   <h1>
+    ABC Company
+   </h1>
+  </header>
+  <div class="layout">
+   <nav>
+    <h2>
+     Departments
+    </h2>
+    <a href="#" onclick="showDepartment('Human Resources','The HR department manages recruitment, employee records and staff welfare.');return false;">
+     Human Resources
+    </a>
+    <a href="#" onclick="showDepartment('Information Technology','The IT department manages software, computers and technical support.');return false;">
+     Information Technology
+    </a>
+    <a href="#" onclick="showDepartment('Finance','The Finance department manages accounts, budgets and payments.');return false;">
+     Finance
+    </a>
+   </nav>
+   <iframe id="departmentInfo" srcdoc="&lt;html&gt;&lt;body style='font-family:Arial;padding:25px'&gt;&lt;h2&gt;Department Information&lt;/h2&gt;&lt;p&gt;Select a department from the menu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;" title="Department information">
+   </iframe>
+  </div>
+ </body>
+</html>
+
+
+
+<!--//
+use salesDB;
+
+db.products.insertMany([   { _id: 1, name: "Laptop", price: 55000, stock: 12 },
+  { _id: 2, name: "Printer", price: 14000, stock: 20 },
+  { _id: 3, name: "Monitor", price: 18000, stock: 15 },
+  { _id: 4, name: "Keyboard", price: 1500, stock: 50 },   { _id: 5, name: "Projector", price: 32000, stock: 6 } ]);
+
+  db.customers.insertMany([   { _id: 101, name: "Mr. Rajiv", city: "Pune" },
+  { _id: 102, name: "Mrs. Joshi", city: "Nashik" },
+  { _id: 103, name: "Mr. Kale", city: "Mumbai" },
+  { _id: 104, name: "Ms. More", city: "Pune" },
+  { _id: 105, name: "Mr. Shinde", city: "Nagpur" } ]);
+
+  db.orders.insertMany([   { _id: 201, cust_id: 101, product: "Laptop", total_value: 55000, processed: true },
+  { _id: 202, cust_id: 101, product: "Printer", total_value: 14000, processed: true },
+  { _id: 203, cust_id: 102, product: "Projector", total_value: 32000, processed: false },
+  { _id: 204, cust_id: 103, product: "Monitor", total_value: 18000, processed: false },   { _id: 205, cust_id: 104, product: "Laptop", total_value: 55000, processed: true } ]);
+
+  db.invoices.insertMany([   { _id: 301, order_id: 201, inv_date: "01/09/2023", amount: 55000 },
+  { _id: 302, order_id: 202, inv_date: "02/09/2023", amount: 14000 },   { _id: 303, order_id: 205, inv_date: "03/09/2023", amount: 55000 }
+]);
+
+// a. List all products in the inventory db.products.find({}, { _id: 0, name: 1, price: 1, stock: 1 });
+
+// b. List the details of orders with a value > 20000 db.orders.find({ total_value: { $gt: 20000 } });
+
+// c. List all the orders which has not been processed (invoice not generated) db.orders.find({ processed: false });
+
+// d. List all the orders along with their invoice for "Mr. Rajiv" db.customers.aggregate([   { $match: { name: "Mr. Rajiv" } },
+  { $lookup: { from: "orders", localField: "_id", foreignField: "cust_id", as: "orders" }
+    },
+  { $unwind: "$orders" },   { $lookup: { from: "invoices", localField: "orders._id", foreignField: "order_id", as:
+    "invoice" } },
+  { $project: { _id: 0, name: 1, orders: 1, invoice: 1 } }
+]);
+-->

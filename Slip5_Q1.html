@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   List of Persons
+  </title>
+  <style>
+   body {
+    font-family:Arial,sans-serif;
+    padding:25px
+}
+table {
+    width:100%;
+    border:2px solid #333;
+    border-radius:10px;
+    border-spacing:0;
+    overflow:hidden
+}
+th,td {
+    border:1px solid #555;
+    padding:12px;
+    text-align:left
+}
+caption {
+    caption-side:top;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    padding:10px
+}
+  </style>
+ </head>
+ <body>
+  <table>
+   <caption>
+    List of Persons
+   </caption>
+   <thead>
+    <tr>
+     <th>
+      Srno
+     </th>
+     <th>
+      Person Name
+     </th>
+     <th>
+      Age
+     </th>
+     <th>
+      Country
+     </th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>
+      1
+     </td>
+     <td>
+      Rahul Patil
+     </td>
+     <td>
+      22
+     </td>
+     <td>
+      India
+     </td>
+    </tr>
+    <tr>
+     <td>
+      2
+     </td>
+     <td>
+      Priya Sharma
+     </td>
+     <td>
+      21
+     </td>
+     <td>
+      India
+     </td>
+    </tr>
+    <tr>
+     <td>
+      3
+     </td>
+     <td>
+      John Smith
+     </td>
+     <td>
+      25
+     </td>
+     <td>
+      USA
+     </td>
+    </tr>
+   </tbody>
+  </table>
+ </body>
+</html>
+
+
+
+<!--
+//
+use projectDB;
+db.projects.insertMany([   { _id: 1, name: "ERP System", project_type: "Web", duration_months: 6 },
+  { _id: 2, name: "Banking App", project_type: "Mobile", duration_months: 4 },
+  { _id: 3, name: "AI Chatbot", project_type: "AI", duration_months: 2 },
+  { _id: 4, name: "Cloud Migration", project_type: "Cloud", duration_months: 5 },   { _id: 5, name: "E-Commerce Portal", project_type: "Web", duration_months: 3 } ]);
+
+
+  db.employees.insertMany([   { _id: 101, name: "Mr. Patil", role: "Lead", project_ids: [ 1, 4 ] },
+  { _id: 102, name: "Ms. Joshi", role: "Developer", project_ids: [ 1, 2 ] },
+  { _id: 103, name: "Mr. Kale", role: "Tester", project_ids: [ 1, 3 ] },
+  { _id: 104, name: "Ms. More", role: "Developer", project_ids: [ 2, 5 ] },   { _id: 105, name: "Mr. Shinde", role: "Architect", project_ids: (4) }
+]);
+
+// a. List all names of projects where Project_type = "Web" db.projects.find({ project_type: "Web" }, { _id: 0, name: 1 });
+
+// b. List all the projects with duration greater than 3 months db.projects.find({ duration_months: { $gt: 3 } }, { _id: 0, name: 1, duration_months: 1   });
+
+// c. Count no. of employees working on "ERP System" project var p = db.projects.findOne({ name: "ERP System" }); db.employees.countDocuments({ project_ids: p._id });
+
+// d. List the names of projects on which Mr. Patil is working var emp = db.employees.findOne({ name: "Mr. Patil" }); db.projects.find({ _id: { $in: emp.project_ids } }, { _id: 0, name: 1 });
+-->

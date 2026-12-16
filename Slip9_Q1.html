@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   College Student Registration
+  </title>
+  <style>
+   body {
+    font-family:Arial,sans-serif;
+    background:#eef2f5;
+    padding:20px
+}
+form {
+    max-width:560px;
+    margin:auto;
+    background:white;
+    padding:24px;
+    border-radius:8px;
+    box-shadow:0 2px 10px #bbb
+}
+h2 {
+    text-align:center;
+    color:#234
+}
+label {
+    display:block;
+    margin-top:12px;
+    font-weight:bold
+}
+input,select,textarea {
+    width:100%;
+    box-sizing:border-box;
+    padding:9px;
+    margin-top:5px;
+    border:1px solid #aaa;
+    border-radius:4px
+}
+button {
+    margin-top:18px;
+    padding:10px 20px;
+    border:0;
+    border-radius:4px;
+    background:#1769aa;
+    color:white
+}
+button[type=reset] {
+    background:#666
+}
+  </style>
+ </head>
+ <body>
+  <form>
+   <h2>
+    College Admission - Student Registration
+   </h2>
+   <label for="studentName">
+    Student Name
+   </label>
+   <input id="studentName" name="studentName" required="" type="text"/>
+   <label for="search">
+    Search Course
+   </label>
+   <input id="search" name="search" placeholder="Search course" type="search"/>
+   <label for="email">
+    Email Address
+   </label>
+   <input id="email" name="email" required="" type="email"/>
+   <label for="phone">
+    Contact Number
+   </label>
+   <input id="phone" name="phone" pattern="[0-9]{10}" placeholder="10 digit number" type="tel"/>
+   <label for="dob">
+    Date of Birth
+   </label>
+   <input id="dob" name="dob" type="date"/>
+   <label for="admissionDate">
+    Admission Date
+   </label>
+   <input id="admissionDate" name="admissionDate" type="date"/>
+   <label for="course">
+    Select Course
+   </label>
+   <select id="course" name="course">
+    <option value="">
+     Select course
+    </option>
+    <option>
+     B.Sc. Computer Science
+    </option>
+    <option>
+     BCA
+    </option>
+    <option>
+     M.Sc. Computer Science
+    </option>
+   </select>
+   <label for="address">
+    Address
+   </label>
+   <textarea id="address" name="address" rows="3"></textarea>
+   <button type="submit">
+    Register
+   </button>
+   <button type="reset">
+    Reset
+   </button>
+  </form>
+ </body>
+</html>
+
+
+
+
+<!--//
+use loanDB;
+
+db.customers.insertMany([   { _id: 1, name: "Deepak Kulkarni", city: "Pimpri", address: "Sector 1, Pimpri", loan_type: "Home", loan_amt: 500000 },   
+                            { _id: 2, name: "Dinesh Joshi", city: "Pune", address: "Kothrud, Pune", loan_type: "Car", loan_amt: 350000 },   
+                            { _id: 3, name: "Mr. Patil", city: "Pimpri", address: "Old Sangvi", loan_type: "Business", loan_amt: 250000 },   
+                            { _id: 4, name: "Asha Deshmukh", city: "Pimpri", address: "Akurdi, Pimpri", loan_type: "Education", loan_amt: 180000 },   
+                            { _id: 5, name: "Rohan More", city: "Nashik", address: "Cidco, Nashik", loan_type: "Personal", loan_amt: 90000 },   
+                            { _id: 6, name: "Devika Shinde", city: "Mumbai", address: "Dadar, Mumbai", loan_type: "Home", loan_amt: 750000 },  
+                            { _id: 7, name: "Sagar Pawar", city: "Pimpri", address: "Chinchwad", loan_type: "Gold",     loan_amt: 120000 },   
+                            { _id: 8, name: "Neha Kale", city: "Pune", address: "Baner, Pune", loan_type: "Car",     loan_amt: 400000 },   
+                            { _id: 9, name: "Vikram Mane", city: "Nagpur", address: "Dharampeth", loan_type: "Personal", loan_amt: 80000 },   
+                            { _id: 10, name: "Pooja Rane", city: "Pimpri", address: "Nigdi, Pimpri", loan_type: "Home", loan_amt: 620000 }
+]);
+
+
+// a. List all customers whose name starts with 'D' character db.customers.find({ name: /^D/ }, { _id: 0, name: 1, loan_type: 1 });
+
+// b. List the names of customer in descending order who has taken a loan from Pimpri city db.customers.find({ city: "Pimpri" }, { _id: 0, name: 1 }).sort({ name: -1 });
+
+// c. Display customer details having maximum loan amount db.customers.find().sort({ loan_amt: -1 }).limit(1);
+
+// d. Update the address of customer whose name is "Mr. Patil" and loan_amt > 100000 db.customers.updateMany(
+  { name: "Mr. Patil", loan_amt: { $gt: 100000 } },   { $set: { address: "New Wakad Road, Pimpri" } }
+);
+-->

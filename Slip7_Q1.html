@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   3D Hover Text
+  </title>
+  <style>
+   body {
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f2f2f2;
+    font-family:Arial,sans-serif
+}
+h1 {
+    font-size:56px;
+    color:#2874a6;
+    transition:all .4s ease;
+    cursor:pointer
+}
+h1:hover {
+    color:#e74c3c;
+    text-shadow:1px 1px 0 #922b21,2px 2px 0 #922b21,3px 3px 0 #922b21,4px 4px 0 #922b21,5px 5px 8px #555;
+    transform:translate(-3px,-3px)
+}
+  </style>
+ </head>
+ <body>
+  <h1>
+   Welcome to 3D Text
+  </h1>
+ </body>
+</html>
+
+
+
+
+<!--//
+use bankDB;
+db.customers.insertMany([   { _id: 1, first_name: "Sneha", last_name: "Patil", branch: "Nashik", acctype: "Saving",     open_date: "1/1/2020" },   
+                        { _id: 2, first_name: "Sagar", last_name: "Joshi", branch: "Pune", acctype: "Loan",     open_date: "15/03/2021" },   
+                        { _id: 3, first_name: "Amit", last_name: "Kulkarni", branch: "Nashik", acctype: "Loan",     open_date: "1/1/2020" },   
+                        { _id: 4, first_name: "Priya", last_name: "Deshmukh", branch: "Nashik", acctype: "Saving", open_date: "10/06/2022" },   
+                         { _id: 5, first_name: "Suresh", last_name: "More", branch: "Nashik", acctype: "Loan",     open_date: "05/08/2021" } ]);
+
+
+    db.transactions.insertMany([   { _id: 101, cust_id: 1, type: "Deposit", amount: 15000, date: "10/01/2023" },
+                             { _id: 102, cust_id: 2, type: "EMI", amount: 8000, date: "12/01/2023" },
+                             { _id: 103, cust_id: 3, type: "Loan Disbursal", amount: 200000, date: "02/01/2020" },
+                             { _id: 104, cust_id: 4, type: "Withdraw", amount: 5000, date: "18/02/2023" },
+                             { _id: 105, cust_id: 5, type: "EMI", amount: 12000, date: "20/02/2023" }
+]);
+
+// a. List names of all customers whose first name starts with a "S" db.customers.find({ first_name: /^S/ }, { _id: 0, first_name: 1, last_name: 1 });
+
+// b. List all customers who has open an account on 1/1/2020 in "Nashik" branch db.customers.find({ open_date: "1/1/2020", branch: "Nashik" });
+
+// c. List the names customers where acctype="Saving" db.customers.find({ acctype: "Saving" }, { _id: 0, first_name: 1, last_name: 1 });
+
+// d. Count total no. of loan account holder of "Nashik" branch db.customers.countDocuments({ acctype: "Loan", branch: "Nashik" });
+-->
